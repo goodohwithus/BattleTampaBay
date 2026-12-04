@@ -681,6 +681,32 @@ footer{border-top:1px solid var(--line);background:var(--navy-900);padding:52px 
 .holes,.sheet,.qholes-scroll,.holes-scroll,.growth,.teewrap{max-width:100%}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ── 사진 확대 보기 (라이트박스) ── */
+.lb-able{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:200;background:rgba(3,9,18,.975);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;padding:28px 18px 86px}
+.lb.on{display:flex}
+.lb-fig{margin:0;max-width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
+.lb-img{max-width:min(1240px,94vw);max-height:78vh;object-fit:contain;display:block;
+  border:1px solid rgba(212,175,55,.22);background:#050F1E}
+.lb-cap{max-width:min(900px,92vw);text-align:center;font-size:13.5px;line-height:1.7;color:var(--muted)}
+.lb-bar{position:absolute;left:0;right:0;bottom:0;padding:16px 20px;display:flex;
+  align-items:center;justify-content:center;gap:18px}
+.lb-n{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;color:var(--gold-soft)}
+.lb-btn{width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line-gold);
+  background:rgba(5,15,30,.72);color:var(--gold);font-size:19px;line-height:1;cursor:pointer;
+  border-radius:50%;transition:.15s ease;font-family:inherit}
+.lb-btn:hover{background:var(--gold);color:var(--navy-950);border-color:var(--gold)}
+.lb-close{position:absolute;top:18px;right:18px;width:42px;height:42px}
+.lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%)}
+.lb-prev{left:18px}.lb-next{right:18px}
+@media (max-width:640px){
+  .lb{padding:16px 10px 76px}
+  .lb-img{max-height:66vh}
+  .lb-prev,.lb-next{top:auto;bottom:16px;transform:none}
+  .lb-prev{left:22px}.lb-next{right:22px}
+  .lb-cap{font-size:12.5px}
+}
 </style>
 
 <nav class="nav">
@@ -1878,9 +1904,9 @@ footer{border-top:1px solid var(--line);background:var(--navy-900);padding:52px 
       </div>
       <div class="wcard">
         <div class="wd">Jan 26 — Tue</div>
-        <h4>Streamsong Golf Resort</h4>
-        <div class="wl">Bowling Green · 약 1시간 50분</div>
-        <p>Red · Blue · Black 세 코스가 모두 미국 퍼블릭 100대 코스에 올라 있습니다. 가장 먼 길이라 아침 일찍 나섭니다.</p>
+        <h4>TPC Tampa Bay</h4>
+        <div class="wl">Lutz · 차로 약 30분</div>
+        <p>PGA 투어 챔피언스를 스물한 해 치른 코스입니다. 보비 위드가 치치 로드리게스와 함께 1991년에 지었고, 사이프러스 습지를 끼고 도는 파 71 · 6,898야드입니다.</p>
       </div>
       <div class="wcard">
         <div class="wd">Jan 27 — Wed</div>
@@ -2410,6 +2436,79 @@ footer{border-top:1px solid var(--line);background:var(--navy-900);padding:52px 
   document.addEventListener('visibilitychange', function(){
     if (document.hidden){ if (timer) clearInterval(timer); } else { restart(); }
   });
+})();
+</script>
+
+<!-- 사진 확대 보기 -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <button class="lb-btn lb-close" id="lb-close" type="button" aria-label="닫기">&#10005;</button>
+  <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="이전 사진">&#10094;</button>
+  <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="다음 사진">&#10095;</button>
+  <figure class="lb-fig">
+    <img class="lb-img" id="lb-img" src="" alt="">
+    <figcaption class="lb-cap" id="lb-cap"></figcaption>
+  </figure>
+  <div class="lb-bar"><span class="lb-n" id="lb-n"></span></div>
+</div>
+
+<script>
+/* 사진 클릭 → 크게 보기 */
+(function(){
+  var shots = [], i = 0;
+  var box = document.getElementById('lb'),
+      im  = document.getElementById('lb-img'),
+      cap = document.getElementById('lb-cap'),
+      num = document.getElementById('lb-n');
+  if (!box) return;
+
+  document.querySelectorAll('header img, main img').forEach(function(el){
+    if (el.closest('.lb')) return;
+    shots.push(el);
+    el.classList.add('lb-able');
+    el.addEventListener('click', function(){ open(shots.indexOf(el)); });
+  });
+  if (!shots.length) return;
+
+  function textOf(el){
+    var f = el.closest('figure');
+    var c = f && f.querySelector('figcaption');
+    return (c && c.textContent.trim()) || el.getAttribute('alt') || '';
+  }
+  function show(n){
+    i = (n + shots.length) % shots.length;
+    var el = shots[i];
+    im.src = el.currentSrc || el.src;
+    im.alt = el.getAttribute('alt') || '';
+    cap.textContent = textOf(el);
+    num.textContent = (i + 1) + ' / ' + shots.length;
+  }
+  function open(n){
+    show(n);
+    box.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function close(){
+    box.classList.remove('on');
+    document.body.style.overflow = '';
+    im.src = '';
+  }
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function(e){ e.stopPropagation(); show(i-1); });
+  document.getElementById('lb-next').addEventListener('click', function(e){ e.stopPropagation(); show(i+1); });
+  box.addEventListener('click', function(e){ if (e.target === box || e.target.classList.contains('lb-fig')) close(); });
+  document.addEventListener('keydown', function(e){
+    if (!box.classList.contains('on')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(i-1);
+    else if (e.key === 'ArrowRight') show(i+1);
+  });
+  var x0 = null;
+  box.addEventListener('touchstart', function(e){ x0 = e.changedTouches[0].clientX; }, {passive:true});
+  box.addEventListener('touchend', function(e){
+    if (x0 === null) return;
+    var d = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(d) > 45) show(i + (d < 0 ? 1 : -1));
+  }, {passive:true});
 })();
 </script>
 
