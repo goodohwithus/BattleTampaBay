@@ -115,6 +115,20 @@ ol.todo span{color:#D8E2EE;font-size:15px;line-height:1.75}
 
 footer{padding:44px 0 60px;color:var(--muted);font-size:13.5px;line-height:1.9}
 footer b{color:var(--gold)}
+
+/* 포스터 */
+.poster{margin-top:30px}
+.poster a{display:block;border:1px solid var(--line-gold);border-radius:14px;overflow:hidden;
+  box-shadow:0 18px 50px rgba(0,0,0,.45);background:var(--navy-900)}
+.poster img{width:100%;height:auto;display:block}
+.poster .cap{margin-top:12px;font-size:13px;color:var(--muted);text-align:center}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(3,9,18,.94);display:none;
+  align-items:center;justify-content:center;padding:28px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:10px;
+  box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.lb .x{position:absolute;top:18px;right:24px;color:var(--gold-soft);font-size:30px;
+  line-height:1;background:none;border:0;cursor:pointer}
 </style>
 </head>
 <body>
@@ -141,6 +155,17 @@ footer b{color:var(--gold)}
 </div></header>
 
 <main class="wrap">
+
+<section>
+  <h2><span class="n">00</span>대회 포스터</h2>
+  <div class="poster">
+    <a href="img/poster-2027.jpg" id="posterLink">
+      <img src="img/poster-2027.jpg" alt="Battle of Tampa Bay 2027 전미 한인 골프 대회 포스터"
+           width="1055" height="1491" loading="eager">
+    </a>
+    <p class="cap">눌러서 크게 보실 수 있습니다 &middot; 내려받아 지회 단톡방에 공유하셔도 됩니다</p>
+  </div>
+</section>
 
 <section>
   <h2><span class="n">01</span>대회의 시작</h2>
@@ -315,7 +340,8 @@ footer b{color:var(--gold)}
   </table>
   <p class="quiet" style="margin-top:16px">본선 상금은 두 조 합쳐 $7,400(챔피언십 $4,800 · 챌린저 $2,600)이고,
     여기에 금요일 베스트 그로스 $300이 더해져 <b>현금 상금은 모두 $7,700</b>입니다.
-    골프공 상품은 별도이고, <b>본선에는 사이드 베팅이 없습니다</b> — 상금이 걸려 있으니까요.</p>
+    골프공 상품은 별도이고, <b>본선에는 사이드 베팅이 없습니다</b> — 상금이 걸려 있으니까요.<br>
+    상금 내역은 <b>후원 상황에 따라 사전 통보 없이 변경될 수 있습니다.</b></p>
 </section>
 
 <section>
@@ -402,5 +428,18 @@ footer b{color:var(--gold)}
   <b>코스</b> &nbsp; Black Diamond Ranch (Lecanto) · Hunter&rsquo;s Green Country Club (New Tampa)
 </div></footer>
 
+<div class="lb" id="lb"><button class="x" aria-label="닫기">&times;</button><img src="" alt=""></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), im=lb.querySelector('img');
+  document.getElementById('posterLink').addEventListener('click',function(e){
+    e.preventDefault(); im.src=this.getAttribute('href'); lb.classList.add('on');
+    document.body.style.overflow='hidden';
+  });
+  function close(){lb.classList.remove('on'); im.src=''; document.body.style.overflow='';}
+  lb.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+</script>
 </body>
 </html>
