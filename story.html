@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>왜 이 대회를 하는가 — Battle of Tampa Bay 2027</title>
+<meta name="description" content="제3회 전미 한인 골프 대회 Battle of Tampa Bay. 대회가 시작된 이유, 경기 방식, 티 박스, 상금과 베팅, 사흘 일정을 한 자리에 정리했습니다.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="왜 이 대회를 하는가 — Battle of Tampa Bay 2027">
+<meta property="og:description" content="2027. 1. 29(금) – 31(일) · Tampa, Florida · 32팀 64명 정원 마감 · 2인 베스트볼 9홀 스트로크 토너먼트">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9B%B3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+:root{
+  --navy-950:#050F1E; --navy-900:#08182C; --navy-800:#0D2240; --navy-700:#143054;
+  --line:#1D3A61; --line-gold:rgba(212,175,55,.28);
+  --gold:#D4AF37; --gold-soft:#EBD292; --ivory:#F2ECDE; --muted:#93A7C4;
+  --fair:#3E9B72; --alert:#DE7B62;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy-950);color:var(--ivory);
+  font-family:"IBM Plex Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;
+  font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{margin:0;font-weight:700;text-wrap:balance;line-height:1.25}
+h2,h3{font-family:"Gowun Batang","Nanum Myeongjo",serif}
+p{margin:0}
+a{color:var(--gold-soft);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:760px;margin:0 auto;padding:0 26px}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--gold);margin:0}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:rgba(5,15,30,.88);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:18px;min-height:68px;
+  max-width:1120px;margin:0 auto;padding:0 26px}
+.brand{display:flex;flex-direction:column;gap:3px;white-space:nowrap;
+  line-height:1.05;text-decoration:none}
+.brand .be{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:25px;color:var(--gold)}
+.brand .bk{font-size:10.5px;font-weight:500;letter-spacing:.17em;color:var(--muted)}
+.back{margin-left:auto;font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap}
+.back:hover{color:var(--gold-soft)}
+
+/* hero */
+.hero{padding:62px 0 44px;border-bottom:1px solid var(--line);
+  background:radial-gradient(900px 420px at 72% -12%,rgba(20,48,84,.55),transparent 62%)}
+.hero h1{font-family:"Gowun Batang",serif;font-size:clamp(30px,5.4vw,46px);margin-top:14px;color:#FFFDF6}
+.hero .sub{color:var(--muted);margin-top:18px;font-size:15.5px;line-height:1.8}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:6px 14px;
+  font-size:12.5px;color:#C7D4E6;background:rgba(255,255,255,.02)}
+.pill.g{border-color:var(--line-gold);color:var(--gold-soft);background:rgba(212,175,55,.06)}
+
+/* sections */
+section{padding:52px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+h2{font-size:clamp(23px,3.6vw,30px);color:#FFFDF6}
+h2 .n{font-family:"Cormorant Garamond",serif;color:var(--gold);
+  font-size:.78em;margin-right:12px;font-weight:600}
+.lead{font-size:17.5px;line-height:1.85;margin-top:22px;color:#E8EFF7}
+.body p{margin-top:18px;color:#D8E2EE}
+.body p.first{margin-top:24px}
+b{color:var(--gold-soft);font-weight:600}
+.quiet{color:var(--muted);font-size:14.5px;line-height:1.75}
+
+.card{border:1px solid var(--line);border-radius:12px;padding:22px 24px;
+  background:rgba(255,255,255,.018);margin-top:22px}
+.card.g{border-color:var(--line-gold);background:rgba(212,175,55,.055)}
+.card h3{font-size:18px;color:var(--gold-soft)}
+.card p{margin-top:10px;color:#D8E2EE;font-size:15px;line-height:1.75}
+
+.grid{display:grid;gap:16px;margin-top:22px}
+@media(min-width:680px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:repeat(3,1fr)}}
+.grid .card{margin-top:0}
+
+table{width:100%;border-collapse:collapse;margin-top:22px;font-size:14.5px}
+th{background:var(--navy-800);color:var(--gold-soft);text-align:left;font-weight:600;
+  font-size:12.5px;letter-spacing:.05em;padding:11px 14px;border:1px solid var(--line)}
+td{padding:11px 14px;border:1px solid var(--line);color:#D8E2EE;vertical-align:top}
+td b{color:#FFFDF6}
+.num{text-align:center;font-family:"IBM Plex Mono",monospace;color:var(--gold-soft);font-weight:500}
+.tee{text-align:center;font-weight:700;font-size:13px;color:#fff;border-radius:4px}
+.t-blue{background:#2E6DA4}.t-white{background:#fff;color:#16202C}
+.t-wg{background:#1E8449}.t-red{background:#C0392B}
+
+.sched{margin-top:22px}
+.day{border-left:2px solid var(--gold);padding-left:18px;margin-top:24px}
+.day .dh{font-family:"Gowun Batang",serif;font-size:18px;color:#FFFDF6}
+.day .dl{font-size:13px;color:var(--muted);margin-top:4px}
+.row{display:grid;grid-template-columns:82px 1fr;gap:14px;padding:9px 0;
+  border-bottom:1px solid rgba(29,58,97,.6)}
+.row:last-child{border-bottom:0}
+.row .t{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--gold);padding-top:2px}
+.row .e{font-size:15px;color:#E8EFF7}
+.row .e small{display:block;color:var(--muted);font-size:13px;margin-top:2px;line-height:1.6}
+
+ol.todo{margin:24px 0 0;padding:0;list-style:none;counter-reset:td}
+ol.todo li{counter-increment:td;position:relative;padding-left:46px;margin-top:22px}
+ol.todo li::before{content:counter(td);position:absolute;left:0;top:0;
+  width:30px;height:30px;border-radius:50%;border:1px solid var(--line-gold);
+  color:var(--gold);display:grid;place-items:center;
+  font-family:"IBM Plex Mono",monospace;font-size:13px}
+ol.todo b{display:block;color:#FFFDF6;font-size:16.5px;font-weight:600;margin-bottom:5px}
+ol.todo span{color:#D8E2EE;font-size:15px;line-height:1.75}
+
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:26px;
+  border:1px solid var(--line-gold);border-radius:999px;padding:12px 24px;
+  color:var(--gold-soft);text-decoration:none;font-size:14.5px;
+  background:rgba(212,175,55,.07)}
+.cta:hover{background:rgba(212,175,55,.14)}
+
+footer{padding:44px 0 60px;color:var(--muted);font-size:13.5px;line-height:1.9}
+footer b{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="index.html">
+    <span class="be">Battle of Tampa Bay</span>
+    <span class="bk">전미 한인 골프 대회 · 2027</span>
+  </a>
+  <a class="back" href="index.html">← 대회 홈으로</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <p class="eyebrow">제3회 · 2027년 1월 29일(금) – 31일(일)</p>
+  <h1>왜 이 대회를 하는가</h1>
+  <p class="sub">대회가 시작된 이유, 경기 방식, 티 박스, 상금과 베팅, 사흘의 시간표까지
+    한 자리에 정리했습니다. 처음 오시는 분도 이 한 장이면 충분합니다.</p>
+  <div class="meta">
+    <span class="pill g">32팀 64명 · 정원 마감</span>
+    <span class="pill">Black Diamond Ranch</span>
+    <span class="pill">Hunter&rsquo;s Green C.C.</span>
+    <span class="pill">열두 지회</span>
+  </div>
+</div></header>
+
+<main class="wrap">
+
+<section>
+  <h2><span class="n">01</span>대회의 시작</h2>
+  <div class="body">
+    <p class="first lead">1월이면 동북부와 중서부는 추위와 눈이 많아 골프를 제대로 즐길 수가 없습니다.
+      마음은 그린 위인데, 나가 보면 추위에 엄두가 안 나지요.</p>
+    <p>그 긴 겨울을 그냥 보내지 않으려고, 주마다 협회에서 직접 주관하셔서
+      따뜻한 곳으로 겨울 골프 여행을 떠나신다는 이야기를 들었습니다.</p>
+    <p>아, 그렇다면 플로리다에서 여러 회장님들의 여행 준비 노고를 덜어 드리고,
+      오신 김에 타주 분들과 만나 <b>압력밥솥 같은 경쟁</b>까지 하실 수 있는 자리를
+      만들어 드리면 좋겠다 — 플로리다 협회에서 그런 생각을 했습니다.</p>
+    <p><b>이 대회는 거기서 시작했습니다.</b></p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">02</span>둘이 한 팀인 이유</h2>
+  <div class="body">
+    <p class="first">혼자 와서 혼자 치고 가는 자리였다면 세 해를 이어오지 못했을 겁니다.
+      2인 1팀으로 묶은 것은 그래서입니다. 홀마다 둘 중 좋은 스코어만 적기 때문에
+      한 홀 망쳐도 팀이 무너지지 않습니다.
+      잘 치는 분은 파트너를 끌고 가고, 그날 안 되는 분은 파트너 덕에 묻어 갑니다.</p>
+    <p><b>혼자 잘 쳐서 되는 대회가 아닙니다.</b></p>
+    <p>저녁이면 모두 한자리에 모입니다. 메릴랜드와 알라바마, 뉴저지와 텍사스,
+      그리고 한국에서 오신 분들이 같은 식탁에 앉습니다.
+      라운드는 사흘이지만 남는 것은 그 자리에서 나눈 이야기입니다.</p>
+  </div>
+  <div class="card g">
+    <h3>주최사 로고가 없습니다</h3>
+    <p>트로피도, 상금도, 라운드 중 김밥 한 줄도 누가 대신 만들어 주지 않았습니다.
+      첫 대회부터 지금까지 전부 참가자와 후원자들의 손에서 나왔습니다.
+      대회 수익의 일부는 지역 한인 청소년 장학 기금으로 전달됩니다.
+      여러분이 내시는 참가비가 그대로 대회가 됩니다. 그래서 더 조심스럽게 쓰고,
+      <b>대회가 끝나면 그 쓰임을 후원해 주신 분들과 참가자 모두가 볼 수 있게 공개합니다.</b></p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">03</span>올해 달라진 것</h2>
+  <div class="body">
+    <p class="first">정원을 <b>32팀 64명</b>으로 늘렸습니다. 지난해 22팀 44명에서 열 팀, 스무 명이 늘었고
+      참가 지회도 열두 곳이 되었습니다. 숫자를 키우려던 것이 아닙니다.
+      <b>두 개 조가 각각 온전한 16강 토너먼트</b>로 치러지려면 정확히 32팀이 필요합니다.
+      예선 라운드 로빈은 없앴습니다. 이제 첫 경기부터 끝까지 토너먼트입니다.</p>
+  </div>
+  <div class="grid c2">
+    <div class="card g">
+      <h3>챔피언십 조 — 상위 16팀</h3>
+      <p>1번 시드가 16번과, 2번이 15번과 붙는 정통 16강 토너먼트입니다.
+        진 팀은 순위 결정전으로 내려가 계속 칩니다. 1위부터 16위까지 전 순위가 갈립니다.</p>
+    </div>
+    <div class="card">
+      <h3>챌린저 조 — 하위 16팀</h3>
+      <p>완전히 같은 모양입니다. 17번이 32번과, 18번이 31번과.
+        같은 시간 같은 코스에서 나란히 진행되고, 소화하는 홀 수도 같습니다.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>져도 사흘 내내 칩니다</h3>
+    <p>모든 팀이 <b>토요일 두 경기, 일요일 두 경기</b>를 똑같이 칩니다.
+      지면 순위 결정전으로 내려갈 뿐이고, 32팀 전원의 최종 순위가 1위부터 32위까지 확정됩니다.</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">04</span>경기 방식</h2>
+  <table>
+    <tr><th style="width:26%">언제</th><th style="width:26%">방식</th><th>어떻게</th></tr>
+    <tr><td><b>금요일</b><br><span class="quiet">Black Diamond</span></td>
+        <td><b>개인 스트로크</b><br><span class="quiet">18홀</span></td>
+        <td>혼자서 자기 공을 칩니다. 팀끼리 묶이지 않고 다른 팀들과 섞여 돌며,
+          <b>파트너와 나의 성적 중 좋은 쪽</b>이 우리 팀 성적이 되어 시드가 매겨집니다.</td></tr>
+    <tr><td><b>토 · 일</b><br><span class="quiet">Hunter&rsquo;s Green</span></td>
+        <td><b>2인 베스트볼<br>스트로크 플레이</b><br><span class="quiet">9홀</span></td>
+        <td>두 사람이 각자 자기 공을 끝까지 칩니다. 홀마다 <b>둘 중 좋은 스코어</b>를 적고,
+          <b>9홀 합계가 낮은 팀</b>이 다음 라운드로 올라갑니다.</td></tr>
+  </table>
+  <div class="grid c2">
+    <div class="card g">
+      <h3>합계로 겨룹니다</h3>
+      <p>홀마다 이기고 지는 것을 따지지 않습니다. 아홉 홀을 다 돌아 팀 합계 스코어가 낮은 쪽이 승리합니다.
+        한 홀을 크게 망치면 그만큼 합계에 그대로 남으니, 둘 중 한 사람이라도 홀마다 안정적으로
+        막아주는 것이 중요합니다.</p>
+    </div>
+    <div class="card">
+      <h3>비기면 9번 홀부터 거꾸로</h3>
+      <p>합계가 같으면 9번 홀부터 거꾸로 올라가며 비교합니다. 9번도 같으면 8번, 그 다음 7번 —
+        먼저 낮은 스코어가 나오는 팀이 승리합니다. 아홉 홀이 모두 같으면
+        <b>두 사람의 나이 합계가 많은 팀</b>이 올라갑니다. 연장전은 없습니다.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>그 밖의 규칙</h3>
+    <p><b>핸디캡은 적용하지 않습니다.</b> 친 그대로의 스코어로 겨루고, 대신 나이와 성별에 따라 티 박스가 달라집니다.
+      기본 규칙은 <b>USGA 룰</b>이며 코스별 로컬 룰은 당일 조 편성표와 함께 안내드립니다.
+      스코어는 <b>Golf Genius 앱</b>으로 조당 한 명이 홀마다 입력하고 조 전원이 확인합니다.
+      입력 즉시 전체 순위표에 반영되어 클럽하우스에 계신 가족분들도 같은 화면을 보실 수 있습니다.</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">05</span>티 박스</h2>
+  <div class="body">
+    <p class="first">생년과 성별만 알면 자동으로 정해집니다. 나이는 2027년에서 생년을 뺀 값으로 계산합니다.</p>
+  </div>
+  <table>
+    <tr><th style="width:24%">티 박스</th><th style="width:34%">기준</th><th>비고</th></tr>
+    <tr><td class="tee t-blue">Blue</td><td>남성 · 만 60세 이하</td><td>기본 티입니다</td></tr>
+    <tr><td class="tee t-white">White</td><td>남성 · 만 61세 이상</td><td>등록하신 생년으로 자동 적용</td></tr>
+    <tr><td class="tee t-wg">White + Green</td><td>남성 · 만 71세 이상</td><td>홀에 따라 화이트와 그린을 섞어 돕니다</td></tr>
+    <tr><td class="tee t-red">Red</td><td>여성 전원 — 한 티</td><td>나이와 무관합니다</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="n">06</span>사흘의 시간표</h2>
+  <div class="sched">
+    <div class="day">
+      <div class="dh">1월 29일 (금) · 시드 결정전</div>
+      <div class="dl">Black Diamond Ranch · 개인 스트로크 18홀</div>
+      <div class="row"><div class="t">출발 전</div><div class="e">접수 · 연습 그린 · 단체 사진
+        <small>조 편성표를 받으시고 본인 출발 시각을 확인해 주세요</small></div></div>
+      <div class="row"><div class="t">11:30~</div><div class="e">티오프 시작 — 시간별 순차 출발
+        <small>샷건이 아니라 조별로 시간을 나누어 출발합니다</small></div></div>
+      <div class="row"><div class="t">라운드 후</div><div class="e">저녁 식사 — Black Diamond 클럽하우스
+        <small>이동 없이 그 자리에서 바로 이어집니다</small></div></div>
+      <div class="row"><div class="t">만찬 중</div><div class="e">시드 발표 · 대진 추첨
+        <small>팀별 상위 성적으로 32개 팀 시드 1~32위 확정</small></div></div>
+    </div>
+    <div class="day">
+      <div class="dh">1월 30일 (토) · 16강 · 8강</div>
+      <div class="dl">Hunter&rsquo;s Green C.C. · 샷건 12:30 / 15:00</div>
+      <div class="row"><div class="t">11:00</div><div class="e">코스 도착 · 연습 그린
+        <small>대진 확인, 티박스 배정 · 편하게 몸 푸시면 됩니다</small></div></div>
+      <div class="row"><div class="t">11:30</div><div class="e">3홀 퍼팅 게임 — 현찰 박치기
+        <small>레크리에이션입니다 · 참가는 자유 · 그 자리에서 바로 정산합니다</small></div></div>
+      <div class="row"><div class="t">12:30</div><div class="e">첫 번째 샷건 스타트 — 16강
+        <small>챔피언십 8조 + 챌린저 8조, 16개 티박스에서 동시 출발</small></div></div>
+      <div class="row"><div class="t">15:00</div><div class="e">두 번째 샷건 스타트 — 8강
+        <small>16강에서 올라온 팀과 순위 결정전이 함께 출발</small></div></div>
+    </div>
+    <div class="day">
+      <div class="dh">1월 31일 (일) · 4강 · 결승</div>
+      <div class="dl">Hunter&rsquo;s Green C.C. · 샷건 12:30 / 15:00</div>
+      <div class="row"><div class="t">출발 전</div><div class="e">접수 · 연습 그린
+        <small>12시 전까지 코스에 도착해 주세요</small></div></div>
+      <div class="row"><div class="t">12:30</div><div class="e">첫 번째 샷건 스타트 — 4강</div></div>
+      <div class="row"><div class="t">15:00</div><div class="e">두 번째 샷건 스타트 — 결승
+        <small>챔피언 결정전 · 챌린저 결정전 · 순위 결정전</small></div></div>
+      <div class="row"><div class="t">라운드 후</div><div class="e">전 경기 종료 · 시상식 · 만찬
+        <small>이동 없이 클럽하우스에서 그대로 이어집니다 · 디비전별 시상과 경품 추첨</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">07</span>상금</h2>
+  <div class="body">
+    <p class="first">우승팀만 받는 구조가 아닙니다. <b>한 라운드를 이길 때마다 그 자리에서 상금이 나옵니다.</b>
+      16강에서 한 번만 이겨도 받고, 챌린저 조에도 똑같이 상금이 걸려 있습니다.</p>
+  </div>
+  <table>
+    <tr><th>라운드</th><th>챔피언십 조</th><th>챌린저 조</th><th>이긴 팀 수</th></tr>
+    <tr><td><b>16강 승</b></td><td class="num">$100</td><td class="num">$50</td><td>각 8팀</td></tr>
+    <tr><td><b>8강 승</b></td><td class="num">$200</td><td class="num">$150</td><td>각 4팀</td></tr>
+    <tr><td><b>4강 승</b></td><td class="num">$500</td><td class="num">$300</td><td>각 2팀</td></tr>
+    <tr><td><b>결승 승</b></td><td class="num">$2,200</td><td class="num">$1,000</td><td>각 1팀</td></tr>
+    <tr><td><b>우승팀 누적</b></td>
+        <td class="num" style="background:rgba(212,175,55,.1);font-size:16px">$3,000</td>
+        <td class="num" style="background:rgba(212,175,55,.1);font-size:16px">$1,500</td>
+        <td>네 라운드 전승 시</td></tr>
+  </table>
+  <p class="quiet" style="margin-top:16px">본선 상금은 두 조 합쳐 $7,400(챔피언십 $4,800 · 챌린저 $2,600)이고,
+    여기에 금요일 베스트 그로스 $300이 더해져 <b>현금 상금은 모두 $7,700</b>입니다.
+    골프공 상품은 별도이고, <b>본선에는 사이드 베팅이 없습니다</b> — 상금이 걸려 있으니까요.</p>
+</section>
+
+<section>
+  <h2><span class="n">08</span>첫날 시상과 베팅</h2>
+  <div class="body">
+    <p class="first">금요일 18홀 개인전은 그 자체가 시상 종목이면서, 사흘 전체의 시드를 정하는 라운드입니다.</p>
+  </div>
+  <table>
+    <tr><th style="width:28%">시상</th><th style="width:28%">상품</th><th style="width:16%">베팅</th><th>기준</th></tr>
+    <tr><td><b>전체 베스트 그로스</b></td>
+        <td class="num" style="background:rgba(212,175,55,.1)">$300 + 베팅 전액</td>
+        <td class="num">$50</td><td>핸디 없는 그로스 최저타</td></tr>
+    <tr><td><b>티 박스별 우승상</b></td><td>타이틀리스트 골프공 1박스</td>
+        <td class="num" style="color:var(--muted)">—</td><td>각 티의 1위</td></tr>
+    <tr><td><b>티 박스별 부비상</b></td><td>타이틀리스트 골프공 1박스</td>
+        <td class="num" style="color:var(--muted)">—</td><td>각 티의 꼴찌에서 두 번째</td></tr>
+    <tr><td><b>근접상</b></td><td>골프공 1박스 + 베팅 전액</td>
+        <td class="num">홀마다 $20</td><td>파 3 홀 — 추후 지정</td></tr>
+    <tr><td><b>장타상</b></td><td>골프공 1박스 + 베팅 전액</td>
+        <td class="num">$50</td><td>가장 멀리 치신 분 — 홀은 추후 지정</td></tr>
+  </table>
+  <div class="card g">
+    <h3>상이 곧 시드입니다</h3>
+    <p>상을 받으신 분들께는 골프공과 함께 <b>성적에 맞는 최고의 시드</b>를 드립니다.
+      팀 성적 순위로 32팀의 시드 1~32번이 정해지고,
+      <b>전체 베스트 그로스를 치신 분의 팀이 1번 시드</b>입니다.</p>
+  </div>
+  <div class="card">
+    <h3>사이드 베팅 — 모두 승자 독식</h3>
+    <p>위 베팅은 전부 <b>희망하시는 분만</b> 참가합니다. 자신 있는 종목에만 거시면 됩니다.<br>
+      <b>주 대항전 — 각 주가 $100씩.</b> 개인이 아니라 지회 단위로 겁니다.
+      각 주 베스트 두 분의 점수를 합산해 1등 한 주가 모인 돈 전부를 가져갑니다.<br>
+      <b>순위 결정전 — 매치마다 팀당 $100, 판돈 $200.</b> 재미로 하는 것이지만 그만큼 진지해집니다.
+      마지막 결정전에서는 그때까지 딴 돈을 모두 걸고, 이긴 팀이 전부 가져갑니다.</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">09</span>지금 해주실 일</h2>
+  <ol class="todo">
+    <li><b>참가 확정 회신</b><span>받으신 메일에 “확정”이라고 한 줄만 회신해 주십시오.
+      파트너가 바뀌었거나 사정이 생기신 분은 지금 말씀해 주시면 조정할 수 있습니다.
+      대진표가 짜인 뒤에는 바꾸기 어렵습니다.</span></li>
+    <li><b>참가비 송금 — 1인 $700, 팀당 $1,400</b><span>
+      Zelle · <span class="mono">Parkwireless1@gmail.com</span> ·
+      수취인 Korean Golf Association of Florida.
+      메모란에 지회명과 선수 성함을 적어주시면 바로 대조됩니다.
+      그린피와 식사는 코스에 미리 지불해야 하니 12월 안에 부탁드립니다.</span></li>
+    <li><b>생년과 이메일</b><span>생년은 티 박스 배정에 쓰입니다.
+      동점이 끝까지 풀리지 않으면 두 분의 나이 합계로 가리기 때문에 성적에도 직접 걸립니다.
+      대진표와 티타임은 모두 이메일로 나갑니다.</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="n">10</span>후원</h2>
+  <div class="body">
+    <p class="first">올해도 여러 분이 손을 보태주셨습니다.
+      후원금은 <b>구디백 · 상금 · 식사 비용 · 대회 운영비</b>로 쓰입니다.</p>
+  </div>
+  <table>
+    <tr><th style="width:44%">후원처</th><th style="width:20%">내용</th><th>비고</th></tr>
+    <tr><td><b>신소영</b> 전 미주 골프 협회 회장</td><td class="num">$1,000</td>
+        <td>첫 대회부터 세 해째 함께해 주셨습니다</td></tr>
+    <tr><td><b>미네소타 한인 골프 협회</b></td><td class="num">$500</td><td>협회 차원의 후원</td></tr>
+    <tr><td><b>메릴랜드 한인 골프 협회</b></td><td class="num">$500</td><td>협회 차원의 후원</td></tr>
+    <tr><td><b>롯데마트</b></td><td class="num">물품</td><td>김치냉장고 · 보바 밀크티 70개</td></tr>
+  </table>
+  <div class="card g">
+    <h3>후원은 계속 받습니다</h3>
+    <p>큰 후원만 반가운 것이 아닙니다. 지난 대회에는 썬크림 한 상자, 오렌지 한 박스,
+      갓 구운 빵 한 트레이가 사흘을 지탱했습니다.
+      <b>홀 스폰서 · 경품 · 식사 후원 · 장학 기금 · 현금 후원</b> — 어느 쪽이든 좋습니다.
+      후원해 주신 분의 이름은 소식지와 웹사이트, 그리고 시상식에서 함께 소개해 드립니다.</p>
+  </div>
+  <a class="cta" href="index.html">대회 홈으로 돌아가기 →</a>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <b>대회 운영</b> &nbsp; 오명섭 경기위원장 · 박용호 대회 준비위원장<br>
+  <b>문의</b> &nbsp; goodohwithus@gmail.com · 813-857-8143<br>
+  <b>코스</b> &nbsp; Black Diamond Ranch (Lecanto) · Hunter&rsquo;s Green Country Club (New Tampa)
+</div></footer>
+
+</body>
+</html>
