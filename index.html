@@ -104,6 +104,41 @@ a{color:var(--gold-soft);text-underline-offset:3px}
 .poster{width:100%;border:1px solid var(--line-gold);box-shadow:0 30px 70px rgba(0,0,0,.6)}
 @media (max-width:900px){.poster{max-width:520px;margin:0 auto}}
 
+/* ── 소식지 넘겨보기 ── */
+.nlbook{width:100%;max-width:440px;margin-left:auto}
+@media (max-width:900px){.nlbook{margin:0 auto}}
+.nlb-top{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.nlb-k{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.22em;color:var(--gold)}
+.nlb-t{font-size:12px;color:var(--muted)}
+.nlb-stage{position:relative;border:1px solid var(--line-gold);background:#FBF8F1;
+  box-shadow:0 30px 70px rgba(0,0,0,.6);overflow:hidden}
+.nlb-stage img{width:100%;height:auto;display:block;cursor:zoom-in}
+.nlb-nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:54px;
+  border:0;background:rgba(5,15,30,.55);color:#EBD292;font-size:26px;line-height:1;
+  cursor:pointer;opacity:0;transition:opacity .18s}
+.nlb-stage:hover .nlb-nav,.nlb-nav:focus-visible{opacity:1}
+.nlb-nav.prev{left:0}.nlb-nav.next{right:0}
+.nlb-nav:hover{background:rgba(5,15,30,.8)}
+@media (hover:none){.nlb-nav{opacity:.85}}
+.nlb-bar{display:flex;align-items:center;gap:12px;margin-top:12px}
+.nlb-dots{display:flex;gap:6px}
+.nlb-dots button{width:8px;height:8px;border-radius:50%;border:1px solid var(--line-gold);
+  background:transparent;padding:0;cursor:pointer}
+.nlb-dots button[aria-current="true"]{background:var(--gold);border-color:var(--gold)}
+.nlb-n{font-size:11.5px;color:var(--muted)}
+.nlb-n b{color:var(--gold-soft);font-weight:500}
+.nlb-dl{margin-left:auto;font-size:11.5px;color:var(--gold-soft);text-decoration:none;
+  border-bottom:1px solid var(--line-gold);padding-bottom:1px}
+.nlb-lb{position:fixed;inset:0;z-index:95;background:rgba(3,9,18,.95);display:none;
+  align-items:center;justify-content:center;padding:24px}
+.nlb-lb.on{display:flex}
+.nlb-lb img{max-width:100%;max-height:100%;width:auto;height:auto;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.nlb-lb .lbnav{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:76px;
+  border:0;background:rgba(255,255,255,.07);color:#EBD292;font-size:34px;cursor:pointer}
+.nlb-lb .lbnav.prev{left:14px}.nlb-lb .lbnav.next{right:14px}
+.nlb-lb .lbx{position:absolute;top:16px;right:20px;border:0;background:none;
+  color:#EBD292;font-size:30px;line-height:1;cursor:pointer}
+
 /* facts strip */
 .facts{position:relative;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--navy-900)}
 .facts div{padding:22px 24px;border-right:1px solid var(--line)}
@@ -727,6 +762,7 @@ footer{border-top:1px solid var(--line);background:var(--navy-900);padding:52px 
       <a href="#guide">탬파 가이드</a>
       <a href="#thanks">후원</a>
       <a href="story.html">대회 안내</a>
+      <a href="newsletter.html">소식지</a>
     </span>
     <span class="seat-chip">32팀 64명<span class="sc-long"> · </span><b>정원 마감</b></span>
     <a class="btn btn-sm" href="story.html">대회 안내</a>
@@ -761,7 +797,29 @@ footer{border-top:1px solid var(--line);background:var(--navy-900);padding:52px 
         <a class="btn btn-o" href="#format">경기 방식 보기</a>
       </div>
     </div>
-    <img class="poster" src="img/98e0202f1f.jpg" alt="Battle of Tampa Bay 2027 대회 포스터">
+    <div class="nlbook" id="nlbook">
+      <div class="nlb-top">
+        <span class="nlb-k">NEWSLETTER No.3</span>
+        <span class="nlb-t">접수 마감 특별호 · 다섯 면</span>
+      </div>
+      <div class="nlb-stage">
+        <img id="nlb-img" src="img/nl-1.jpg" alt="소식지 3호 1면" width="880" height="1245">
+        <button class="nlb-nav prev" id="nlb-prev" type="button" aria-label="이전 면">&lsaquo;</button>
+        <button class="nlb-nav next" id="nlb-next" type="button" aria-label="다음 면">&rsaquo;</button>
+      </div>
+      <div class="nlb-bar">
+        <div class="nlb-dots" id="nlb-dots"></div>
+        <span class="nlb-n mono"><b id="nlb-cur">1</b> / 5</span>
+        <a class="nlb-dl" href="newsletter.html">크게 보기 · PDF</a>
+      </div>
+    </div>
+
+    <div class="nlb-lb" id="nlb-lb">
+      <button class="lbx" type="button" aria-label="닫기">&times;</button>
+      <button class="lbnav prev" type="button" aria-label="이전 면">&lsaquo;</button>
+      <img src="" alt="">
+      <button class="lbnav next" type="button" aria-label="다음 면">&rsaquo;</button>
+    </div>
   </div>
 
   <div class="facts">
@@ -2528,6 +2586,71 @@ footer{border-top:1px solid var(--line);background:var(--navy-900);padding:52px 
     if (x0 === null) return;
     var d = e.changedTouches[0].clientX - x0; x0 = null;
     if (Math.abs(d) > 45) show(i + (d < 0 ? 1 : -1));
+  }, {passive:true});
+})();
+</script>
+
+<script>
+/* 소식지 넘겨보기 */
+(function(){
+  var N = 5, i = 0;
+  var img  = document.getElementById('nlb-img'),
+      cur  = document.getElementById('nlb-cur'),
+      dots = document.getElementById('nlb-dots'),
+      lb   = document.getElementById('nlb-lb');
+  if(!img) return;
+  var lbImg = lb.querySelector('img');
+
+  for (var k = 0; k < N; k++) {
+    (function(n){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', (n+1) + '면');
+      b.addEventListener('click', function(){ go(n); });
+      dots.appendChild(b);
+    })(k);
+  }
+
+  function src(n){ return 'img/nl-' + (n+1) + '.jpg'; }
+  function go(n){
+    i = (n + N) % N;
+    img.src = src(i);
+    img.alt = '소식지 3호 ' + (i+1) + '면';
+    cur.textContent = i + 1;
+    var bs = dots.children;
+    for (var j = 0; j < bs.length; j++) bs[j].setAttribute('aria-current', j === i ? 'true' : 'false');
+    if (lb.classList.contains('on')) lbImg.src = src(i);
+    var pre = new Image(); pre.src = src((i+1) % N);
+  }
+  go(0);
+
+  document.getElementById('nlb-prev').addEventListener('click', function(){ go(i-1); });
+  document.getElementById('nlb-next').addEventListener('click', function(){ go(i+1); });
+
+  img.addEventListener('click', function(){
+    lbImg.src = src(i); lb.classList.add('on'); document.body.style.overflow = 'hidden';
+  });
+  function close(){ lb.classList.remove('on'); lbImg.src = ''; document.body.style.overflow = ''; }
+  lb.querySelector('.lbx').addEventListener('click', close);
+  lb.querySelector('.lbnav.prev').addEventListener('click', function(e){ e.stopPropagation(); go(i-1); });
+  lb.querySelector('.lbnav.next').addEventListener('click', function(e){ e.stopPropagation(); go(i+1); });
+  lb.addEventListener('click', function(e){ if (e.target === lb) close(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') close();
+    else if (lb.classList.contains('on')) {
+      if (e.key === 'ArrowLeft') go(i-1);
+      else if (e.key === 'ArrowRight') go(i+1);
+    }
+  });
+
+  /* 모바일 스와이프 */
+  var x0 = null;
+  img.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+  img.addEventListener('touchend', function(e){
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) go(dx < 0 ? i+1 : i-1);
+    x0 = null;
   }, {passive:true});
 })();
 </script>

@@ -42,8 +42,11 @@ a{color:var(--gold-soft);text-underline-offset:3px}
   line-height:1.05;text-decoration:none}
 .brand .be{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:25px;color:var(--gold)}
 .brand .bk{font-size:10.5px;font-weight:500;letter-spacing:.17em;color:var(--muted)}
-.back{margin-left:auto;font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap}
-.back:hover{color:var(--gold-soft)}
+.navl{margin-left:auto;display:flex;gap:18px;font-size:13px;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:460px){.nav-in{gap:10px;min-height:60px}.brand .be{font-size:20px}
+  .brand .bk{font-size:9.5px}.navl{gap:12px;font-size:12px}}
+.navl a{color:var(--muted);text-decoration:none;white-space:nowrap}
+.navl a:hover{color:var(--gold-soft)}
 
 /* hero */
 .hero{padding:62px 0 44px;border-bottom:1px solid var(--line);
@@ -129,6 +132,25 @@ footer b{color:var(--gold)}
   box-shadow:0 24px 70px rgba(0,0,0,.6)}
 .lb .x{position:absolute;top:18px;right:24px;color:var(--gold-soft);font-size:30px;
   line-height:1;background:none;border:0;cursor:pointer}
+
+/* 탭 목차 */
+.tabwrap{position:sticky;top:68px;z-index:30;background:rgba(5,15,30,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tabbar-in{max-width:760px;margin:0 auto;padding:0 20px;display:flex;gap:6px;
+  overflow-x:auto;scrollbar-width:none}
+.tabbar-in::-webkit-scrollbar{display:none}
+.tb{flex:0 0 auto;border:0;background:none;color:var(--muted);cursor:pointer;
+  font-family:inherit;font-size:13.5px;padding:15px 12px;white-space:nowrap;
+  border-bottom:2px solid transparent}
+.tb:hover{color:var(--gold-soft)}
+.tb[aria-selected="true"]{color:var(--gold-soft);border-bottom-color:var(--gold)}
+.tab[hidden]{display:none}
+.tab>section:first-child{border-top:0;padding-top:44px}
+.tabfoot{display:flex;gap:12px;justify-content:space-between;align-items:center;
+  padding:10px 0 52px;border-top:1px solid var(--line);margin-top:8px}
+.tabfoot button{border:1px solid var(--line-gold);border-radius:999px;background:rgba(212,175,55,.06);
+  color:var(--gold-soft);font-family:inherit;font-size:13.5px;padding:10px 20px;cursor:pointer}
+.tabfoot button[disabled]{opacity:.3;cursor:default}
 </style>
 </head>
 <body>
@@ -138,7 +160,7 @@ footer b{color:var(--gold)}
     <span class="be">Battle of Tampa Bay</span>
     <span class="bk">전미 한인 골프 대회 · 2027</span>
   </a>
-  <a class="back" href="index.html">← 대회 홈으로</a>
+  <span class="navl"><a href="index.html">대회 홈</a><a href="newsletter.html">소식지</a></span>
 </div></nav>
 
 <header class="hero"><div class="wrap">
@@ -154,8 +176,21 @@ footer b{color:var(--gold)}
   </div>
 </div></header>
 
-<main class="wrap">
+<div class="tabwrap">
+<div class="tabbar" role="tablist" aria-label="대회 안내 목차">
+  <div class="tabbar-in">
+    <button class="tb" id="tb-intro" type="button" role="tab" data-t="intro" aria-selected="false">대회 소개</button>
+    <button class="tb" id="tb-change" type="button" role="tab" data-t="change" aria-selected="false">올해 달라진 것</button>
+    <button class="tb" id="tb-format" type="button" role="tab" data-t="format" aria-selected="false">경기 방식</button>
+    <button class="tb" id="tb-sched" type="button" role="tab" data-t="sched" aria-selected="false">사흘 일정</button>
+    <button class="tb" id="tb-prize" type="button" role="tab" data-t="prize" aria-selected="false">상금 · 베팅</button>
+    <button class="tb" id="tb-todo" type="button" role="tab" data-t="todo" aria-selected="false">할 일 · 후원</button>
+  </div>
+</div>
+</div>
 
+<main class="wrap">
+<div class="tab" id="t-intro" role="tabpanel" aria-labelledby="tb-intro" hidden>
 <section>
   <h2><span class="n">00</span>대회 포스터</h2>
   <div class="poster">
@@ -202,7 +237,9 @@ footer b{color:var(--gold)}
       <b>대회가 끝나면 그 쓰임을 후원해 주신 분들과 참가자 모두가 볼 수 있게 공개합니다.</b></p>
   </div>
 </section>
+</div>
 
+<div class="tab" id="t-change" role="tabpanel" aria-labelledby="tb-change" hidden>
 <section>
   <h2><span class="n">03</span>올해 달라진 것</h2>
   <div class="body">
@@ -229,7 +266,9 @@ footer b{color:var(--gold)}
       지면 순위 결정전으로 내려갈 뿐이고, 32팀 전원의 최종 순위가 1위부터 32위까지 확정됩니다.</p>
   </div>
 </section>
+</div>
 
+<div class="tab" id="t-format" role="tabpanel" aria-labelledby="tb-format" hidden>
 <section>
   <h2><span class="n">04</span>경기 방식</h2>
   <table>
@@ -279,7 +318,9 @@ footer b{color:var(--gold)}
     <tr><td class="tee t-red">Red</td><td>여성 전원 — 한 티</td><td>나이와 무관합니다</td></tr>
   </table>
 </section>
+</div>
 
+<div class="tab" id="t-sched" role="tabpanel" aria-labelledby="tb-sched" hidden>
 <section>
   <h2><span class="n">06</span>사흘의 시간표</h2>
   <div class="sched">
@@ -320,7 +361,9 @@ footer b{color:var(--gold)}
     </div>
   </div>
 </section>
+</div>
 
+<div class="tab" id="t-prize" role="tabpanel" aria-labelledby="tb-prize" hidden>
 <section>
   <h2><span class="n">07</span>상금</h2>
   <div class="body">
@@ -378,7 +421,9 @@ footer b{color:var(--gold)}
       마지막 결정전에서는 그때까지 딴 돈을 모두 걸고, 이긴 팀이 전부 가져갑니다.</p>
   </div>
 </section>
+</div>
 
+<div class="tab" id="t-todo" role="tabpanel" aria-labelledby="tb-todo" hidden>
 <section>
   <h2><span class="n">09</span>지금 해주실 일</h2>
   <ol class="todo">
@@ -419,7 +464,7 @@ footer b{color:var(--gold)}
   </div>
   <a class="cta" href="index.html">대회 홈으로 돌아가기 →</a>
 </section>
-
+</div>
 </main>
 
 <footer><div class="wrap">
@@ -427,6 +472,37 @@ footer b{color:var(--gold)}
   <b>문의</b> &nbsp; goodohwithus@gmail.com · 813-857-8143<br>
   <b>코스</b> &nbsp; Black Diamond Ranch (Lecanto) · Hunter&rsquo;s Green Country Club (New Tampa)
 </div></footer>
+
+<div class="tabfoot wrap" id="tabfoot">
+  <button type="button" id="tf-prev">&lsaquo; 이전</button>
+  <button type="button" id="tf-next">다음 &rsaquo;</button>
+</div>
+
+<script>
+(function(){
+  var ids = [].map.call(document.querySelectorAll('.tb'), function(b){ return b.dataset.t; });
+  var i = 0;
+  function show(n, push){
+    i = Math.max(0, Math.min(ids.length - 1, n));
+    ids.forEach(function(id, k){
+      document.getElementById('t-' + id).hidden = (k !== i);
+      document.getElementById('tb-' + id).setAttribute('aria-selected', k === i ? 'true' : 'false');
+    });
+    document.getElementById('tf-prev').disabled = (i === 0);
+    document.getElementById('tf-next').disabled = (i === ids.length - 1);
+    var tb = document.getElementById('tb-' + ids[i]);
+    if (tb.scrollIntoView) tb.scrollIntoView({block:'nearest', inline:'center'});
+    if (push) history.replaceState(null, '', '#' + ids[i]);
+  }
+  [].forEach.call(document.querySelectorAll('.tb'), function(b, k){
+    b.addEventListener('click', function(){ show(k, true); window.scrollTo({top:0, behavior:'smooth'}); });
+  });
+  document.getElementById('tf-prev').addEventListener('click', function(){ show(i-1, true); window.scrollTo({top:0, behavior:'smooth'}); });
+  document.getElementById('tf-next').addEventListener('click', function(){ show(i+1, true); window.scrollTo({top:0, behavior:'smooth'}); });
+  var h = location.hash.replace('#','');
+  show(ids.indexOf(h) >= 0 ? ids.indexOf(h) : 0, false);
+})();
+</script>
 
 <div class="lb" id="lb"><button class="x" aria-label="닫기">&times;</button><img src="" alt=""></div>
 <script>
