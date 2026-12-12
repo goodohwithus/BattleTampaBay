@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<<<<<<< HEAD
 <meta name="description" content="2027년 1월 29일~31일 플로리다 탬파에서 열리는 전미 한인 골프 대회. 2인 1팀 9홀 매치플레이, 32개 팀 64명 정원, 네 팀과 한 자리 모집 중, 참가비 1인 $700.">
+=======
+<meta name="description" content="2027년 1월 29일~31일 플로리다 탬파에서 열리는 전미 한인 골프 대회. 2인 1팀 9홀 매치플레이, 32개 팀 64명 정원, 세 팀 모집 중, 참가비 1인 $700.">
+>>>>>>> ec67f51eac17c18521d4c5433a1cec280df6e34c
 <meta property="og:type" content="website">
 <meta property="og:title" content="Battle of Tampa Bay — 전미 한인 골프 대회">
 <meta property="og:description" content="2027. 1. 29(금) – 1. 31(일) · Tampa, Florida · 2인 1팀 9홀 토너먼트 · 총상금 $5,000">
@@ -557,7 +561,11 @@ option{background:var(--navy-800)}
 .teetbl td{padding:12px 16px;border:1px solid var(--line);color:var(--muted)}
 .teetbl td b{color:var(--ivory);font-weight:500}
 .teetbl .tn{font-weight:600}
+<<<<<<< HEAD
 .tt-b{color:#6FA8DC}.tt-w{color:#F2ECDE}.tt-g{color:#6FCF97}
+=======
+.tt-b{color:#6FA8DC}.tt-w{color:#F2ECDE}.tt-g{color:#6FCF97}.tt-r{color:#E8736A}
+>>>>>>> ec67f51eac17c18521d4c5433a1cec280df6e34c
 .d1{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
 .d1 > *{flex:1 1 150px;min-width:0;border:1px solid var(--line);padding:16px;text-align:center}
 .d1 .dt{font-size:14.5px;font-weight:500;color:var(--gold-soft)}
@@ -681,6 +689,32 @@ footer{border-top:1px solid var(--line);background:var(--navy-900);padding:52px 
 .holes,.sheet,.qholes-scroll,.holes-scroll,.growth,.teewrap{max-width:100%}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ── 사진 확대 보기 (라이트박스) ── */
+.lb-able{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:200;background:rgba(3,9,18,.975);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;padding:28px 18px 86px}
+.lb.on{display:flex}
+.lb-fig{margin:0;max-width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
+.lb-img{max-width:min(1240px,94vw);max-height:78vh;object-fit:contain;display:block;
+  border:1px solid rgba(212,175,55,.22);background:#050F1E}
+.lb-cap{max-width:min(900px,92vw);text-align:center;font-size:13.5px;line-height:1.7;color:var(--muted)}
+.lb-bar{position:absolute;left:0;right:0;bottom:0;padding:16px 20px;display:flex;
+  align-items:center;justify-content:center;gap:18px}
+.lb-n{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;color:var(--gold-soft)}
+.lb-btn{width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line-gold);
+  background:rgba(5,15,30,.72);color:var(--gold);font-size:19px;line-height:1;cursor:pointer;
+  border-radius:50%;transition:.15s ease;font-family:inherit}
+.lb-btn:hover{background:var(--gold);color:var(--navy-950);border-color:var(--gold)}
+.lb-close{position:absolute;top:18px;right:18px;width:42px;height:42px}
+.lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%)}
+.lb-prev{left:18px}.lb-next{right:18px}
+@media (max-width:640px){
+  .lb{padding:16px 10px 76px}
+  .lb-img{max-height:66vh}
+  .lb-prev,.lb-next{top:auto;bottom:16px;transform:none}
+  .lb-prev{left:22px}.lb-next{right:22px}
+  .lb-cap{font-size:12.5px}
+}
 </style>
 
 <nav class="nav">
@@ -701,7 +735,11 @@ footer{border-top:1px solid var(--line);background:var(--navy-900);padding:52px 
       <a href="#guide">탬파 가이드</a>
       <a href="#thanks">후원</a>
     </span>
+<<<<<<< HEAD
     <span class="seat-chip">32팀 64명 정원<span class="sc-long"> · </span><b>4팀 + 1자리 모집</b></span>
+=======
+    <span class="seat-chip">32팀 64명 정원<span class="sc-long"> · </span><b>남은 3팀 모집</b></span>
+>>>>>>> ec67f51eac17c18521d4c5433a1cec280df6e34c
     <a class="btn btn-sm" href="#apply">참가 신청</a>
   </div>
 </nav>
@@ -1538,12 +1576,18 @@ footer{border-top:1px solid var(--line);background:var(--navy-900);padding:52px 
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">Registration</p>
+<<<<<<< HEAD
       <h2>네 팀과 한 분을 찾습니다</h2>
       <p class="sub">정원을 <b style="color:var(--gold-soft)">32개 팀 64명</b>으로 늘렸습니다. 두 조가 모두 16강 토너먼트로 치러지려면 정확히 32팀이 필요하기 때문입니다. 지금까지 <b style="color:var(--gold-soft)">28개 팀 55명</b>이 확정되어 <b style="color:var(--gold-soft)">새로 들어오실 네 팀</b>과, 파트너를 찾는 <b style="color:var(--gold-soft)">한 자리</b>가 남았습니다. 선착순이며 차는 대로 마감합니다.</p>
+=======
+      <h2>마지막 세 팀을 찾습니다</h2>
+      <p class="sub">정원을 <b style="color:var(--gold-soft)">32개 팀 64명</b>으로 늘렸습니다. 두 조가 모두 16강 토너먼트로 치러지려면 정확히 32팀이 필요하기 때문입니다. 정원까지 <b style="color:var(--gold-soft)">세 팀</b>이 남았습니다. 2인 1팀 선착순이며, 차는 대로 마감합니다.</p>
+>>>>>>> ec67f51eac17c18521d4c5433a1cec280df6e34c
       <p class="epig">목표를 정했으면, 그대로 쳐라.<cite>Harvey Penick</cite></p>
     </div>
 
     <div class="closed">
+<<<<<<< HEAD
       <div class="seal">4팀<br>+1</div>
       <div class="ct">
         <h3>28개 팀 55명 확정 · 아홉 자리 남았습니다</h3>
@@ -1552,6 +1596,15 @@ footer{border-top:1px solid var(--line);background:var(--navy-900);padding:52px 
           <b style="color:var(--gold-soft);font-weight:500">32팀이 채워지면 두 조가 나란히 16강 토너먼트</b>로 출발합니다.</p>
         <p>두 분이 한 팀으로 오시면 <b style="color:var(--gold-soft);font-weight:500">네 팀</b>까지 받습니다. 혼자 오시는 분을 위한 <b style="color:var(--gold-soft);font-weight:500">한 자리</b>도 비어 있어, 파트너 없이 신청하셔도 운영진이 짝을 맞춰 드립니다.</p>
         <p class="wl">주변에 함께 치실 분이 계시면 알려주세요. 2인 1팀으로 아래 신청서를 넣으시면 되고, 혼자이신 경우 메모란에 적어 주세요.<br>
+=======
+      <div class="seal">3<br>팀</div>
+      <div class="ct">
+        <h3>마지막 세 팀 · 여섯 자리 남았습니다</h3>
+        <p>플로리다 · 조지아 · 알라바마 · 메릴랜드 · 뉴저지 · 뉴욕 · 버지니아 · 미네소타 · 텍사스, 그리고 한국까지
+          <b style="color:var(--gold-soft);font-weight:500">열 곳</b>에서 모였습니다. 3회를 맞아 가장 큰 규모이고,
+          <b style="color:var(--gold-soft);font-weight:500">32팀이 채워지면 두 조가 나란히 16강 토너먼트</b>로 출발합니다.</p>
+        <p class="wl">주변에 함께 치실 분이 계시면 알려주세요. 2인 1팀으로 아래 신청서를 넣으시면 됩니다.<br>
+>>>>>>> ec67f51eac17c18521d4c5433a1cec280df6e34c
           <button class="wait-toggle" id="wait-open" type="button">참가 신청서 열기</button></p>
       </div>
     </div>
@@ -1607,7 +1660,11 @@ footer{border-top:1px solid var(--line);background:var(--navy-900);padding:52px 
         <div class="inv-item">
           <span class="n">27</span>
           <div><div class="t">올해는 열린 등록입니다</div>
+<<<<<<< HEAD
             <div class="s">32개 팀 64명 정원에 네 팀과 한 자리가 남았습니다. 선착순으로 받습니다.</div></div>
+=======
+            <div class="s">32개 팀 64명 정원에 세 팀이 남았습니다. 선착순으로 받습니다.</div></div>
+>>>>>>> ec67f51eac17c18521d4c5433a1cec280df6e34c
         </div>
         <div class="inv-item">
           <span class="n">28</span>
@@ -1625,7 +1682,11 @@ footer{border-top:1px solid var(--line);background:var(--navy-900);padding:52px 
     <div class="form-shell" id="form-shell" hidden>
       <div class="form-head">
         <strong>참가 신청서</strong>
+<<<<<<< HEAD
         <span class="mono" style="font-size:12px;color:var(--muted)">남은 자리 4팀 + 1명 · 선착순 마감</span>
+=======
+        <span class="mono" style="font-size:12px;color:var(--muted)">남은 자리 3팀 · 선착순 마감</span>
+>>>>>>> ec67f51eac17c18521d4c5433a1cec280df6e34c
       </div>
 
       <form id="apply-form" novalidate>
@@ -1761,7 +1822,11 @@ footer{border-top:1px solid var(--line);background:var(--navy-900);padding:52px 
     <div class="roster-bar">
       <span class="c mono" id="roster-count">접수 현황을 불러오는 중…</span>
       <span class="sp"></span>
+<<<<<<< HEAD
       <span class="pill mono">정원 32개 팀 · 64명 · 4팀 + 1자리</span>
+=======
+      <span class="pill mono">정원 32개 팀 · 64명 · 3팀 모집</span>
+>>>>>>> ec67f51eac17c18521d4c5433a1cec280df6e34c
     </div>
 
     <div id="div-summary" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px"></div>
@@ -1848,8 +1913,13 @@ footer{border-top:1px solid var(--line);background:var(--navy-900);padding:52px 
       <tr><th style="width:30%">구분</th><th style="width:28%">사용 티</th><th>비고</th></tr>
       <tr><td><b>기본</b></td><td class="tn tt-b">Blue Tee</td><td>만 60세까지</td></tr>
       <tr><td><b>만 61세 이상</b></td><td class="tn tt-w">White Tee</td><td>등록하신 생년을 기준으로 자동 적용됩니다</td></tr>
+<<<<<<< HEAD
       <tr><td><b>만 71세 이상</b></td><td class="tn tt-g">Green Tee</td><td></td></tr>
       <tr><td><b>여성</b></td><td class="tn">두 가지 티 운영</td><td>만 61세 이상 우대 · 세부는 확정 후 안내드립니다</td></tr>
+=======
+      <tr><td><b>만 71세 이상</b></td><td class="tn tt-g">White + Green 콤보</td><td>홀에 따라 화이트와 그린을 섞어 사용합니다</td></tr>
+      <tr><td><b>여성 전원</b></td><td class="tn tt-r">Red Tee</td><td>나이와 무관하게 한 티로 통일합니다</td></tr>
+>>>>>>> ec67f51eac17c18521d4c5433a1cec280df6e34c
     </table></div>
     <p class="sub" style="color:var(--muted);font-size:12.5px;margin-top:16px;line-height:1.8">
       티 배정은 등록하신 나이를 기준으로 합니다. 나이를 아직 보내지 않으신 분은
@@ -1879,9 +1949,9 @@ footer{border-top:1px solid var(--line);background:var(--navy-900);padding:52px 
       </div>
       <div class="wcard">
         <div class="wd">Jan 26 — Tue</div>
-        <h4>Streamsong Golf Resort</h4>
-        <div class="wl">Bowling Green · 약 1시간 50분</div>
-        <p>Red · Blue · Black 세 코스가 모두 미국 퍼블릭 100대 코스에 올라 있습니다. 가장 먼 길이라 아침 일찍 나섭니다.</p>
+        <h4>TPC Tampa Bay</h4>
+        <div class="wl">Lutz · 차로 약 30분</div>
+        <p>PGA 투어 챔피언스를 스물한 해 치른 코스입니다. 보비 위드가 치치 로드리게스와 함께 1991년에 지었고, 사이프러스 습지를 끼고 도는 파 71 · 6,898야드입니다.</p>
       </div>
       <div class="wcard">
         <div class="wd">Jan 27 — Wed</div>
@@ -2340,7 +2410,11 @@ footer{border-top:1px solid var(--line);background:var(--navy-900);padding:52px 
   }
 
   function offline(){
+<<<<<<< HEAD
     if (count) count.textContent = '정원 32개 팀 · 64명 · 4팀 + 1자리';
+=======
+    if (count) count.textContent = '정원 32개 팀 · 64명 · 3팀 모집';
+>>>>>>> ec67f51eac17c18521d4c5433a1cec280df6e34c
   }
 
   fetch(ENDPOINT, { method: 'GET' })
@@ -2411,6 +2485,79 @@ footer{border-top:1px solid var(--line);background:var(--navy-900);padding:52px 
   document.addEventListener('visibilitychange', function(){
     if (document.hidden){ if (timer) clearInterval(timer); } else { restart(); }
   });
+})();
+</script>
+
+<!-- 사진 확대 보기 -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <button class="lb-btn lb-close" id="lb-close" type="button" aria-label="닫기">&#10005;</button>
+  <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="이전 사진">&#10094;</button>
+  <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="다음 사진">&#10095;</button>
+  <figure class="lb-fig">
+    <img class="lb-img" id="lb-img" src="" alt="">
+    <figcaption class="lb-cap" id="lb-cap"></figcaption>
+  </figure>
+  <div class="lb-bar"><span class="lb-n" id="lb-n"></span></div>
+</div>
+
+<script>
+/* 사진 클릭 → 크게 보기 */
+(function(){
+  var shots = [], i = 0;
+  var box = document.getElementById('lb'),
+      im  = document.getElementById('lb-img'),
+      cap = document.getElementById('lb-cap'),
+      num = document.getElementById('lb-n');
+  if (!box) return;
+
+  document.querySelectorAll('header img, main img').forEach(function(el){
+    if (el.closest('.lb')) return;
+    shots.push(el);
+    el.classList.add('lb-able');
+    el.addEventListener('click', function(){ open(shots.indexOf(el)); });
+  });
+  if (!shots.length) return;
+
+  function textOf(el){
+    var f = el.closest('figure');
+    var c = f && f.querySelector('figcaption');
+    return (c && c.textContent.trim()) || el.getAttribute('alt') || '';
+  }
+  function show(n){
+    i = (n + shots.length) % shots.length;
+    var el = shots[i];
+    im.src = el.currentSrc || el.src;
+    im.alt = el.getAttribute('alt') || '';
+    cap.textContent = textOf(el);
+    num.textContent = (i + 1) + ' / ' + shots.length;
+  }
+  function open(n){
+    show(n);
+    box.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function close(){
+    box.classList.remove('on');
+    document.body.style.overflow = '';
+    im.src = '';
+  }
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function(e){ e.stopPropagation(); show(i-1); });
+  document.getElementById('lb-next').addEventListener('click', function(e){ e.stopPropagation(); show(i+1); });
+  box.addEventListener('click', function(e){ if (e.target === box || e.target.classList.contains('lb-fig')) close(); });
+  document.addEventListener('keydown', function(e){
+    if (!box.classList.contains('on')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(i-1);
+    else if (e.key === 'ArrowRight') show(i+1);
+  });
+  var x0 = null;
+  box.addEventListener('touchstart', function(e){ x0 = e.changedTouches[0].clientX; }, {passive:true});
+  box.addEventListener('touchend', function(e){
+    if (x0 === null) return;
+    var d = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(d) > 45) show(i + (d < 0 ? 1 : -1));
+  }, {passive:true});
 })();
 </script>
 
