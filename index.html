@@ -7,7 +7,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Battle of Tampa Bay — 전미 한인 골프 대회">
 <meta property="og:description" content="2027. 1. 29(금) – 1. 31(일) · Tampa, Florida · 2인 1팀 9홀 스트로크 토너먼트 · 총상금 $7,700">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9B%B3%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="img/logo-64.png" type="image/png">
+<link rel="apple-touch-icon" href="img/logo-180.png">
 </head>
 <body>
 <title>Battle of Tampa Bay — 전미 한인 골프 대회</title>
@@ -53,7 +54,15 @@ a{color:var(--gold-soft);text-underline-offset:3px}
 /* ── nav ─────────────────────────────── */
 .nav{position:sticky;top:0;z-index:40;background:rgba(5,15,30,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav-in{display:flex;align-items:center;gap:22px;min-height:74px}
-.brand{display:flex;flex-direction:column;gap:3px;white-space:nowrap;line-height:1.05;text-decoration:none}
+.brand{display:flex;align-items:center;gap:12px;white-space:nowrap;line-height:1.05;text-decoration:none}
+.brand-tx{display:flex;flex-direction:column;gap:3px}
+.brand-logo{width:40px;height:40px;flex:0 0 auto;display:block}
+@media (max-width:430px){.brand-logo{width:30px;height:30px}
+  .brand{gap:8px}.nav-in{gap:8px;padding:0 14px}
+  .brand .be{font-size:18px}.brand .bk{font-size:8.5px;letter-spacing:.12em}
+  .burger{width:40px;height:36px}
+  .burger span:nth-child(1){top:11px}.burger span:nth-child(2){top:17px}.burger span:nth-child(3){top:23px}}
+@media (max-width:400px){.nav .btn-sm{display:none}}
 .brand .be{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:27px;letter-spacing:.005em;color:var(--gold)}
 .brand .bk{font-family:"IBM Plex Sans KR",sans-serif;font-size:10.5px;font-weight:500;letter-spacing:.17em;color:var(--muted)}
 @media (max-width:520px){
@@ -65,6 +74,10 @@ a{color:var(--gold-soft);text-underline-offset:3px}
 .nav-links a{color:var(--muted);text-decoration:none;white-space:nowrap}
 .nav-links a:hover{color:var(--gold-soft)}
 @media (max-width:1080px){.nav-links{display:none}}
+
+.hero-seal{width:84px;height:84px;margin-bottom:18px;display:block;
+  filter:drop-shadow(0 8px 22px rgba(0,0,0,.5))}
+@media (max-width:900px){.hero-seal{width:68px;height:68px;margin-bottom:14px}}
 
 /* ── 홈 추가 블록 ── */
 .closedbar{display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center;
@@ -873,10 +886,11 @@ footer{border-top:1px solid var(--line);background:var(--navy-900);padding:52px 
 
 <nav class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#top">
+    <a class="brand" href="#top"><img class="brand-logo" src="img/logo-256.png" alt="" width="256" height="256">
+    <span class="brand-tx">
       <span class="be">Battle of Tampa Bay</span>
       <span class="bk">전미 한인 골프 토너먼트</span>
-    </a>
+    </span></a>
     <span class="nav-links">
       <a href="#why">대회 소개</a>
       <a href="#format">경기 방식</a>
@@ -917,6 +931,7 @@ footer{border-top:1px solid var(--line);background:var(--navy-900);padding:52px 
   <div class="hero-veil"></div>
   <div class="wrap hero-in">
     <div>
+      <img class="hero-seal" src="img/logo.png" alt="Battle of Tampa Bay 공식 엠블럼" width="1024" height="1024">
       <p class="eyebrow">3rd Annual · Tampa, Florida</p>
       <h1>Battle of<br>Tampa Bay</h1>
       <p class="en-sub">Korean Golf Tournament</p>
