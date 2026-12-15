@@ -61,10 +61,52 @@ a{color:var(--gold-soft);text-underline-offset:3px}
   .brand .be{font-size:20px}
   .brand .bk{font-size:9px;letter-spacing:.1em}
 }
-.nav-links{display:flex;gap:15px;margin-left:auto;font-size:12.5px}
+.nav-links{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:500}
 .nav-links a{color:var(--muted);text-decoration:none;white-space:nowrap}
 .nav-links a:hover{color:var(--gold-soft)}
-@media (max-width:1320px){.nav-links{display:none}}
+@media (max-width:1080px){.nav-links{display:none}}
+
+/* ── 한 화면씩 보기 ── */
+.view[hidden]{display:none}
+.nav-links a.on{color:var(--gold-soft);border-bottom:2px solid var(--gold);padding-bottom:3px}
+.burger{display:none;width:46px;height:40px;border:1px solid var(--line);background:transparent;
+  border-radius:6px;cursor:pointer;padding:0;position:relative;flex:0 0 auto}
+.burger span{position:absolute;left:10px;right:10px;height:1.5px;background:var(--gold-soft);
+  transition:transform .22s,opacity .18s}
+.burger span:nth-child(1){top:13px}.burger span:nth-child(2){top:19px}.burger span:nth-child(3){top:25px}
+.burger.on span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger.on span:nth-child(2){opacity:0}
+.burger.on span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+@media (max-width:1080px){.burger{display:block}}
+@media (max-width:700px){.seat-chip{display:none}.nav-in{gap:10px}}
+@media (max-width:430px){.brand .be{font-size:21px}.brand .bk{font-size:9px}
+  .btn-sm{font-size:11px;padding:6px 11px}}
+.scrim{position:fixed;inset:0;background:rgba(3,9,18,.6);opacity:0;pointer-events:none;
+  transition:opacity .22s;z-index:48}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(86vw,340px);z-index:49;
+  background:var(--navy-900);border-left:1px solid var(--line);
+  transform:translateX(100%);transition:transform .26s ease;
+  display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.drawer.on{transform:translateX(0)}
+.drawer-top{padding:22px 22px 16px;border-bottom:1px solid var(--line)}
+.drawer-top .dt{font-family:"Cormorant Garamond",serif;font-size:21px;color:var(--gold);line-height:1.1}
+.drawer-top .ds{font-size:10.5px;letter-spacing:.16em;color:var(--muted);margin-top:5px}
+.drawer nav{padding:14px 0 20px}
+.drawer nav a{display:block;padding:17px 24px;font-size:20px;font-weight:500;
+  color:var(--ivory);text-decoration:none;border-left:3px solid transparent;line-height:1.3}
+.drawer nav a.on{color:var(--gold-soft);border-left-color:var(--gold);background:rgba(212,175,55,.08)}
+.drawer nav a.ext{font-size:16px;color:var(--gold-soft);padding:13px 24px}
+.drawer nav a.ext:first-of-type{margin-top:12px;border-top:1px solid var(--line);padding-top:20px}
+.drawer .dfoot{margin-top:auto;padding:18px 22px 26px;border-top:1px solid var(--line);
+  font-size:11.5px;color:var(--muted);line-height:1.8}
+.viewnav{display:flex;justify-content:space-between;gap:12px;max-width:1120px;
+  margin:0 auto;padding:30px 26px 70px}
+.viewnav a{flex:0 1 auto;font-size:15.5px;color:var(--muted);text-decoration:none;
+  border:1px solid var(--line);border-radius:999px;padding:10px 18px;white-space:nowrap;
+  max-width:46%;overflow:hidden;text-overflow:ellipsis}
+.viewnav a:hover{color:var(--gold-soft);border-color:var(--line-gold)}
+.viewnav a.sp{visibility:hidden}
 .seat-chip{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;margin-left:auto}
 .nav-links + .seat-chip{margin-left:0}
 .seat-chip b{color:var(--gold);font-weight:500}
@@ -612,6 +654,21 @@ option{background:var(--navy-800)}
   border-bottom:1px solid var(--line-gold);cursor:pointer;background:none;border-top:0;border-left:0;border-right:0;
   font-family:inherit;padding:0 0 2px}
 .wait-toggle:hover{color:var(--gold)}
+/* 참가비 납부 안내 띠 */
+.payband{border:1px solid rgba(222,123,98,.5);background:rgba(222,123,98,.09);
+  padding:24px 26px;margin-top:26px;display:grid;gap:22px;grid-template-columns:1fr 1fr}
+@media (max-width:760px){.payband{grid-template-columns:1fr;padding:20px}}
+.payband h3{margin:0;font-family:"Gowun Batang",serif;font-size:20px;color:var(--ivory)}
+.payband .pw{font-size:14px;color:#E7D8CF;line-height:1.8;margin-top:10px}
+.payband .pw b{color:var(--gold-soft);font-weight:600}
+.payband .zbox{border:1px solid var(--line-gold);background:rgba(5,15,30,.45);padding:18px 20px}
+.payband .zl{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.22em;color:var(--gold)}
+.payband .zmail{font-size:17px;font-weight:600;color:var(--ivory);margin-top:6px;word-break:break-all}
+.payband .zsub{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.7}
+.payband .zmemo{font-size:13px;color:#E7D8CF;margin-top:12px;padding-top:12px;
+  border-top:1px solid var(--line);line-height:1.75}
+.payband .zmemo b{color:var(--ivory);font-weight:600}
+
 /* 참가비 카드 */
 .feewrap{display:grid;grid-template-columns:230px 1fr;gap:20px;margin:34px 0 10px;align-items:stretch}
 .feewrap > *{min-width:0}
@@ -766,8 +823,24 @@ footer{border-top:1px solid var(--line);background:var(--navy-900);padding:52px 
     </span>
     <span class="seat-chip">32팀 64명<span class="sc-long"> · </span><b>정원 마감</b></span>
     <a class="btn btn-sm" href="story.html">대회 안내</a>
+    <button class="burger" id="burger" type="button" aria-label="메뉴" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="사이트 메뉴">
+  <div class="drawer-top">
+    <div class="dt">Battle of Tampa Bay</div>
+    <div class="ds">전미 한인 골프 대회 · 2027</div>
+  </div>
+  <nav id="drawer-nav"></nav>
+  <div class="dfoot">
+    32팀 64명 · 정원 마감<br>
+    goodohwithus@gmail.com<br>813-857-8143
+  </div>
+</aside>
 
 <header class="hero" id="top">
   <div class="hero-bg"></div>
@@ -793,7 +866,7 @@ footer{border-top:1px solid var(--line);background:var(--navy-900);padding:52px 
       <p class="hero-kicker">마지막 퍼트가 떨어질 때까지<br>아무도 이겼다고 말할 수 없습니다.</p>
 
       <div class="hero-cta">
-        <a class="btn" href="#apply">참가비 · 일정 보기</a>
+        <a class="btn" href="#apply">참가비 납부 안내</a>
         <a class="btn btn-o" href="#format">경기 방식 보기</a>
       </div>
     </div>
@@ -1645,6 +1718,25 @@ footer{border-top:1px solid var(--line);background:var(--navy-900);padding:52px 
       </div>
     </div>
 
+    <div class="payband">
+      <div>
+        <h3>참가비를 납부해 주십시오</h3>
+        <p class="pw">접수는 마감되었지만 <b>참가비 납부는 아직 진행 중</b>입니다.
+          1인 <b>$700</b>, 팀당 <b>$1,400</b>.<br>
+          그린피와 식사는 코스에 미리 지불해야 하므로
+          <b>12월 안에</b> 보내주시면 운영에 큰 도움이 됩니다.<br>
+          은행 계좌 이체를 원하시면 각 지회 담당자 또는
+          <a href="mailto:goodohwithus@gmail.com" style="color:var(--gold-soft)">goodohwithus@gmail.com</a> 으로 문의해 주세요.</p>
+      </div>
+      <div class="zbox">
+        <div class="zl">ZELLE · 송금처</div>
+        <div class="zmail">Parkwireless1@gmail.com</div>
+        <div class="zsub">수취인 · Korean Golf Association of Florida</div>
+        <div class="zmemo">보내실 때 <b>메모란에 지회명과 선수 성함</b>을 적어주시면 바로 대조됩니다.
+          지회별로 모아 보내주시면 더 수월합니다.</div>
+      </div>
+    </div>
+
     <div class="feewrap">
       <div class="feecard">
         <div class="k">참가비 · 1인</div>
@@ -2265,7 +2357,7 @@ footer{border-top:1px solid var(--line);background:var(--navy-900);padding:52px 
     </details>
     <details>
       <summary>참가비와 숙소는 어떻게 되나요?</summary>
-      <p><b>참가비는 1인 $700, 팀당 $1,400</b>입니다. 사흘 그린피(Black Diamond 18홀 · Hunter's Green 이틀), 라운드 중 점심 세 번, 금요일 환영 만찬과 일요일 시상식 만찬, 기념품 구디백, 상금과 시상이 모두 포함된 금액입니다. 항공·숙박·렌터카와 사전 라운드 그린피는 별도입니다. 납부는 지회별로 모아 보내주시면 되고, 계좌와 기한은 각 지회 담당자를 통해 안내드립니다. 숙소는 Hunter's Green에서 차로 5분 거리에 세 곳이 모여 있습니다.</p>
+      <p><b>참가비는 1인 $700, 팀당 $1,400</b>입니다. 사흘 그린피(Black Diamond 18홀 · Hunter's Green 이틀), 라운드 중 점심 세 번, 금요일 환영 만찬과 일요일 시상식 만찬, 기념품 구디백, 상금과 시상이 모두 포함된 금액입니다. 항공·숙박·렌터카와 사전 라운드 그린피는 별도입니다. 납부는 <b>Zelle · Parkwireless1@gmail.com</b>(수취인 Korean Golf Association of Florida)으로 보내주시고, 메모란에 지회명과 선수 성함을 적어주시면 바로 대조됩니다. 지회별로 모아 보내주시면 더 수월하고, 그린피와 식사를 코스에 미리 지불해야 하므로 <b>12월 안</b>에 부탁드립니다. 숙소는 Hunter's Green에서 차로 5분 거리에 세 곳이 모여 있습니다.</p>
     </details>
     <details>
       <summary>클럽을 비행기로 부치기 어렵습니다.</summary>
@@ -2652,6 +2744,114 @@ footer{border-top:1px solid var(--line);background:var(--navy-900);padding:52px 
     if (Math.abs(dx) > 40) go(dx < 0 ? i+1 : i-1);
     x0 = null;
   }, {passive:true});
+})();
+</script>
+
+<script>
+/* 메뉴로 한 화면씩 보기 */
+(function(){
+  var VIEWS = [
+    { id:'top',     label:'홈',         sel:['header.hero'] },
+    { id:'why',     label:'대회 소개',   sel:['#why'] },
+    { id:'format',  label:'경기 방식',   sel:['#format','section.qband','#bracket'] },
+    { id:'venues',  label:'코스 · 일정', sel:['#venues'] },
+    { id:'apply',   label:'참가 안내',   sel:['#apply','#prep'] },
+    { id:'history', label:'지난 대회',   sel:['#history','#champions','#moments','#gallery'] },
+    { id:'week',    label:'탬파 방문',   sel:['#week','#guide'] },
+    { id:'thanks',  label:'후원',       sel:['#thanks','section.tight'] }
+  ];
+
+  /* 섹션에 view 태그 달기 */
+  VIEWS.forEach(function(v){
+    v.nodes = [];
+    v.sel.forEach(function(q){
+      var el = document.querySelector(q);
+      if (el) { el.classList.add('view'); el.dataset.view = v.id; v.nodes.push(el); }
+    });
+  });
+  VIEWS = VIEWS.filter(function(v){ return v.nodes.length; });
+  var IDS = VIEWS.map(function(v){ return v.id; });
+
+  /* 아래쪽 이전/다음 */
+  var vn = document.createElement('div');
+  vn.className = 'viewnav';
+  vn.innerHTML = '<a href="#" id="vn-prev"></a><a href="#" id="vn-next"></a>';
+  var main = document.querySelector('main');
+  if (main) main.appendChild(vn);
+  var vprev = document.getElementById('vn-prev'), vnext = document.getElementById('vn-next');
+
+  /* 상단 메뉴 다시 채우기 */
+  var topnav = document.querySelector('.nav-links');
+  if (topnav) {
+    topnav.innerHTML = '';
+    VIEWS.forEach(function(v){
+      if (v.id === 'top') return;
+      var a = document.createElement('a');
+      a.href = '#' + v.id; a.dataset.go = v.id; a.textContent = v.label;
+      topnav.appendChild(a);
+    });
+  }
+
+  /* 서랍 메뉴 채우기 */
+  var dnav = document.getElementById('drawer-nav');
+  VIEWS.forEach(function(v, i){
+    var a = document.createElement('a');
+    a.href = '#' + v.id; a.dataset.go = v.id;
+    a.textContent = v.label;
+    dnav.appendChild(a);
+  });
+  [['story.html','대회 안내'],['newsletter.html','소식지'],
+   ['BOTB-2027-Newsletter-03.pdf','소식지 PDF']].forEach(function(x){
+    var a = document.createElement('a');
+    a.href = x[0]; a.className = 'ext';
+    a.textContent = x[1];
+    dnav.appendChild(a);
+  });
+
+  var drawer = document.getElementById('drawer'),
+      scrim  = document.getElementById('scrim'),
+      burger = document.getElementById('burger');
+  function setDrawer(on){
+    drawer.classList.toggle('on', on);
+    scrim.classList.toggle('on', on);
+    burger.classList.toggle('on', on);
+    burger.setAttribute('aria-expanded', on ? 'true' : 'false');
+    document.body.style.overflow = on ? 'hidden' : '';
+  }
+  burger.addEventListener('click', function(){ setDrawer(!drawer.classList.contains('on')); });
+  scrim.addEventListener('click', function(){ setDrawer(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setDrawer(false); });
+
+  function show(id, push){
+    if (IDS.indexOf(id) < 0) id = 'top';
+    VIEWS.forEach(function(v){
+      var on = v.id === id;
+      v.nodes.forEach(function(n){ n.hidden = !on; });
+    });
+    [].forEach.call(document.querySelectorAll('.nav-links a, #drawer-nav a'), function(a){
+      var g = a.dataset.go || (a.getAttribute('href') || '').replace('#','');
+      a.classList.toggle('on', g === id);
+    });
+    var k = IDS.indexOf(id);
+    if (k > 0) { vprev.textContent = '← ' + VIEWS[k-1].label; vprev.dataset.go = IDS[k-1]; vprev.classList.remove('sp'); }
+    else { vprev.textContent = ''; vprev.classList.add('sp'); }
+    if (k < IDS.length - 1) { vnext.textContent = VIEWS[k+1].label + ' →'; vnext.dataset.go = IDS[k+1]; vnext.classList.remove('sp'); }
+    else { vnext.textContent = ''; vnext.classList.add('sp'); }
+    window.scrollTo(0, 0);
+    if (push) history.replaceState(null, '', '#' + id);
+    setDrawer(false);
+  }
+
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var id = a.dataset.go || a.getAttribute('href').replace('#','');
+    if (IDS.indexOf(id) < 0) return;
+    e.preventDefault();
+    show(id, true);
+  });
+
+  show((location.hash || '#top').replace('#',''), false);
 })();
 </script>
 
