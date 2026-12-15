@@ -43,28 +43,40 @@ a{color:var(--gold-soft);text-underline-offset:3px}
 .head h1{font-size:clamp(26px,4.4vw,38px);margin-top:12px;color:#FFFDF6}
 .head p.s{color:var(--muted);margin-top:12px;font-size:15px}
 .reader{padding:34px 0 60px;display:flex;flex-direction:column;gap:26px;align-items:center}
-.bookwrap{width:100%;display:flex;justify-content:center;perspective:2600px}
-.book{display:flex;gap:0;max-width:1180px;width:100%;
+.bookwrap{width:100%;display:flex;justify-content:center;perspective:2400px;perspective-origin:50% 42%}
+.book{position:relative;display:flex;max-width:1180px;width:100%;
   filter:drop-shadow(0 34px 70px rgba(0,0,0,.6))}
-.leaf{flex:1 1 0;min-width:0;background:#FBF8F1;position:relative;
-  transform-style:preserve-3d;transition:transform .32s ease}
+.leaf{flex:1 1 0;min-width:0;background:#FBF8F1;position:relative}
 .leaf img{width:100%;height:auto;display:block;cursor:zoom-in}
 .leaf.left{border:1px solid var(--line-gold);border-right:0;
-  box-shadow:inset -26px 0 34px -26px rgba(0,0,0,.55)}
+  box-shadow:inset -26px 0 34px -26px rgba(0,0,0,.5)}
 .leaf.right{border:1px solid var(--line-gold);border-left:0;
-  box-shadow:inset 26px 0 34px -26px rgba(0,0,0,.55)}
-.leaf.solo{flex:0 1 50%;border:1px solid var(--line-gold);box-shadow:none}
-.leaf.hide{display:none}
-.leaf.turn-next{transform:rotateY(-88deg);transform-origin:left center}
-.leaf.turn-prev{transform:rotateY(88deg);transform-origin:right center}
-.gutter{width:2px;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.25),rgba(0,0,0,.5));
-  flex:0 0 2px}
-.gutter.hide{display:none}
+  box-shadow:inset 26px 0 34px -26px rgba(0,0,0,.5)}
+.leaf.blank{visibility:hidden}
+.gutter{width:2px;flex:0 0 2px;
+  background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.22),rgba(0,0,0,.55))}
+
+/* 넘어가는 책장 */
+.flip{position:absolute;top:0;bottom:0;width:calc(50% - 1px);
+  transform-style:preserve-3d;z-index:5;pointer-events:none;
+  transition:transform .72s cubic-bezier(.42,.03,.3,1)}
+.flip.r{right:0;transform-origin:left center}
+.flip.l{left:0;transform-origin:right center}
+.flip .face{position:absolute;inset:0;backface-visibility:hidden;background:#FBF8F1;
+  border:1px solid var(--line-gold);overflow:hidden}
+.flip .face img{width:100%;height:auto;display:block}
+.flip .front{transform:rotateY(0deg)}
+.flip .back{transform:rotateY(180deg)}
+.flip .shade{position:absolute;inset:0;background:rgba(5,15,30,0);transition:background .72s}
+.flip.go .shade{background:rgba(5,15,30,.28)}
+.flip.r.go{transform:rotateY(-180deg)}
+.flip.l.go{transform:rotateY(180deg)}
+
 @media (max-width:900px){
-  .book{max-width:620px}
-  .leaf.left{display:none}
-  .gutter{display:none}
+  .book{max-width:560px}
+  .leaf.left,.gutter{display:none}
   .leaf.right{border-left:1px solid var(--line-gold);box-shadow:none}
+  .flip{width:100%}
 }
 .bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center}
 .turnbtn{border:1px solid var(--line-gold);background:rgba(212,175,55,.07);color:var(--gold-soft);
@@ -119,7 +131,7 @@ footer b{color:var(--gold)}
   <div class="bookwrap">
     <div class="book" id="book">
       <div class="leaf left" id="leafL"><img id="pgL" src="img/nl-2.jpg" alt="소식지 2면" width="880" height="1245"></div>
-      <div class="gutter" id="gutter"></div>
+      <div class="gutter"></div>
       <div class="leaf right" id="leafR"><img id="pgR" src="img/nl-1.jpg" alt="소식지 1면" width="880" height="1245"></div>
     </div>
   </div>
@@ -158,91 +170,142 @@ footer b{color:var(--gold)}
 
 <script>
 (function(){
-  var N = 5, sp = 0, busy = false;
-  var SPREADS = [[0,1],[2,3],[4,5]];   // 0 = 빈 면
-  var leafL = document.getElementById('leafL'),
+  var N = 5, i = 1, busy = false;          /* i = 지금 보고 있는 면(펼침일 때는 왼쪽 기준) */
+  var SPREADS = [[0,1],[2,3],[4,5]];
+  var book  = document.getElementById('book'),
+      leafL = document.getElementById('leafL'),
       leafR = document.getElementById('leafR'),
-      gut   = document.getElementById('gutter'),
       pgL   = document.getElementById('pgL'),
       pgR   = document.getElementById('pgR'),
       cnt   = document.getElementById('cnt'),
       th    = document.getElementById('thumbs'),
+      bprev = document.getElementById('prev'),
+      bnext = document.getElementById('next'),
       lb    = document.getElementById('lb');
   var lbImg = lb.querySelector('img'), lbPage = 1;
   function src(n){ return 'img/nl-' + n + '.jpg'; }
+  function wide(){ return !window.matchMedia('(max-width:900px)').matches; }
+  function spreadOf(n){ for (var k=0;k<SPREADS.length;k++) if (SPREADS[k].indexOf(n)>=0) return k; return 0; }
 
   for (var k = 1; k <= N; k++) {
     (function(n){
       var b = document.createElement('button');
-      b.type = 'button'; b.setAttribute('aria-label', n + '면');
-      var im = document.createElement('img');
-      im.src = src(n); im.alt = ''; im.loading = 'lazy';
+      b.type='button'; b.setAttribute('aria-label', n+'면');
+      var im=document.createElement('img'); im.src=src(n); im.alt=''; im.loading='lazy';
       b.appendChild(im);
-      b.addEventListener('click', function(){
-        for (var j = 0; j < SPREADS.length; j++)
-          if (SPREADS[j].indexOf(n) >= 0) { go(j); break; }
-      });
+      b.addEventListener('click', function(){ jump(n); });
       th.appendChild(b);
     })(k);
   }
 
+  function shown(){
+    if (!wide()) return [i];
+    var sp = SPREADS[spreadOf(i)];
+    return sp[0] === 0 ? [sp[1]] : sp;
+  }
+
   function paint(){
-    var pair = SPREADS[sp], l = pair[0], r = pair[1];
-    var narrow = window.matchMedia('(max-width:900px)').matches;
-    if (l === 0) {
-      leafL.classList.add('hide'); gut.classList.add('hide'); leafR.classList.add('solo');
+    if (wide()) {
+      var sp = SPREADS[spreadOf(i)], l = sp[0], r = sp[1];
+      leafL.classList.toggle('blank', l === 0);
+      if (l !== 0) { pgL.src = src(l); pgL.alt = '소식지 ' + l + '면'; }
+      pgR.src = src(r); pgR.alt = '소식지 ' + r + '면';
+      cnt.innerHTML = (l === 0 ? '<b>'+r+'</b>' : '<b>'+l+'</b>–<b>'+r+'</b>') + ' / 5면';
+      bprev.disabled = spreadOf(i) === 0;
+      bnext.disabled = spreadOf(i) === SPREADS.length - 1;
     } else {
-      leafL.classList.remove('hide'); gut.classList.remove('hide'); leafR.classList.remove('solo');
-      pgL.src = src(l); pgL.alt = '소식지 ' + l + '면';
+      leafL.classList.add('blank');
+      pgR.src = src(i); pgR.alt = '소식지 ' + i + '면';
+      cnt.innerHTML = '<b>'+i+'</b> / 5면';
+      bprev.disabled = i === 1;
+      bnext.disabled = i === N;
     }
-    pgR.src = src(r); pgR.alt = '소식지 ' + r + '면';
-    cnt.innerHTML = (l === 0 ? '<b>' + r + '</b>' : '<b>' + l + '</b>–<b>' + r + '</b>') + ' / 5면';
-    document.getElementById('prev').disabled = (sp === 0);
-    document.getElementById('next').disabled = (sp === SPREADS.length - 1);
-    var bs = th.children;
-    for (var j = 0; j < bs.length; j++)
-      bs[j].setAttribute('aria-current', pair.indexOf(j + 1) >= 0 ? 'true' : 'false');
-    if (narrow && l !== 0) { /* 좁은 화면은 오른쪽 면만 */ }
+    var vis = shown(), bs = th.children;
+    for (var j=0;j<bs.length;j++) bs[j].setAttribute('aria-current', vis.indexOf(j+1)>=0 ? 'true':'false');
   }
 
-  function go(n){
-    n = Math.max(0, Math.min(SPREADS.length - 1, n));
-    if (n === sp || busy) { sp = n; paint(); return; }
+  /* 넘어가는 책장 만들기 */
+  function sheet(side, frontN, backN){
+    var f = document.createElement('div');
+    f.className = 'flip ' + side;
+    f.innerHTML =
+      '<div class="face front"><img src="' + (frontN ? src(frontN) : '') + '" alt=""></div>' +
+      '<div class="face back"><img src="' + (backN ? src(backN) : '') + '" alt=""></div>' +
+      '<div class="shade"></div>';
+    if (!frontN) f.querySelector('.front').style.visibility = 'hidden';
+    if (!backN)  f.querySelector('.back').style.visibility = 'hidden';
+    book.appendChild(f);
+    return f;
+  }
+
+  function turn(dir, target){
+    if (busy) return;
     busy = true;
-    var fwd = n > sp;
-    var leaf = fwd ? leafR : leafL;
-    leaf.classList.add(fwd ? 'turn-next' : 'turn-prev');
+    var w = wide();
+    var fromSp = SPREADS[spreadOf(i)], toSp = SPREADS[spreadOf(target)];
+    var f;
+    if (dir > 0) {
+      f = w ? sheet('r', fromSp[1], toSp[0]) : sheet('r', i, target);
+      if (w) { pgR.src = src(toSp[1]); } /* 넘어가는 장 아래로 새 오른쪽 면이 먼저 보이게 */
+    } else {
+      f = w ? sheet('l', fromSp[0], toSp[1]) : sheet('l', i, target);
+      if (w) {
+        leafL.classList.toggle('blank', toSp[0] === 0);
+        if (toSp[0] !== 0) pgL.src = src(toSp[0]);
+      }
+    }
+    void f.offsetWidth;
+    f.classList.add('go');
     setTimeout(function(){
-      sp = n; paint();
-      leaf.classList.remove('turn-next','turn-prev');
-      setTimeout(function(){ busy = false; }, 330);
-    }, 320);
+      i = target; paint();
+      if (f.parentNode) f.parentNode.removeChild(f);
+      busy = false;
+    }, 730);
   }
+
+  function step(d){
+    if (busy) return;
+    if (wide()) {
+      var k = spreadOf(i) + d;
+      if (k < 0 || k >= SPREADS.length) return;
+      var t = SPREADS[k][0] === 0 ? SPREADS[k][1] : SPREADS[k][0];
+      turn(d, t);
+    } else {
+      var n = i + d;
+      if (n < 1 || n > N) return;
+      turn(d, n);
+    }
+  }
+  function jump(n){
+    if (busy || n === i) return;
+    if (wide() && spreadOf(n) === spreadOf(i)) return;
+    turn(n > i ? 1 : -1, n);
+  }
+
   paint();
+  bprev.addEventListener('click', function(){ step(-1); });
+  bnext.addEventListener('click', function(){ step(1); });
 
-  document.getElementById('prev').addEventListener('click', function(){ go(sp - 1); });
-  document.getElementById('next').addEventListener('click', function(){ go(sp + 1); });
-
-  function openLb(n){ lbPage = n; lbImg.src = src(n); lb.classList.add('on'); document.body.style.overflow = 'hidden'; }
-  pgL.addEventListener('click', function(){ openLb(SPREADS[sp][0] || SPREADS[sp][1]); });
-  pgR.addEventListener('click', function(){ openLb(SPREADS[sp][1]); });
-  function close(){ lb.classList.remove('on'); lbImg.src = ''; document.body.style.overflow = ''; }
-  function lbGo(d){ lbPage = Math.max(1, Math.min(N, lbPage + d)); lbImg.src = src(lbPage); }
+  function openLb(n){ lbPage=n; lbImg.src=src(n); lb.classList.add('on'); document.body.style.overflow='hidden'; }
+  pgL.addEventListener('click', function(){ var sp=SPREADS[spreadOf(i)]; openLb(sp[0]||sp[1]); });
+  pgR.addEventListener('click', function(){ openLb(wide() ? SPREADS[spreadOf(i)][1] : i); });
+  function close(){ lb.classList.remove('on'); lbImg.src=''; document.body.style.overflow=''; }
+  function lbGo(d){ lbPage=Math.max(1,Math.min(N,lbPage+d)); lbImg.src=src(lbPage); }
   lb.querySelector('.lbx').addEventListener('click', close);
   lb.querySelector('.lbnav.prev').addEventListener('click', function(e){ e.stopPropagation(); lbGo(-1); });
   lb.querySelector('.lbnav.next').addEventListener('click', function(e){ e.stopPropagation(); lbGo(1); });
   lb.addEventListener('click', function(e){ if (e.target === lb) close(); });
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape') { close(); return; }
-    if (lb.classList.contains('on')) { if (e.key === 'ArrowLeft') lbGo(-1); else if (e.key === 'ArrowRight') lbGo(1); }
-    else { if (e.key === 'ArrowLeft') go(sp - 1); else if (e.key === 'ArrowRight') go(sp + 1); }
+    if (lb.classList.contains('on')) { if (e.key==='ArrowLeft') lbGo(-1); else if (e.key==='ArrowRight') lbGo(1); }
+    else { if (e.key==='ArrowLeft') step(-1); else if (e.key==='ArrowRight') step(1); }
   });
-  var x0 = null, bk = document.getElementById('book');
-  bk.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
-  bk.addEventListener('touchend', function(e){
+  var x0 = null;
+  book.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+  book.addEventListener('touchend', function(e){
     if (x0 === null) return;
     var dx = e.changedTouches[0].clientX - x0; x0 = null;
-    if (Math.abs(dx) > 40) go(sp + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
   }, {passive:true});
   window.addEventListener('resize', paint);
 })();
