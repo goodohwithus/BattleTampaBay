@@ -1,0 +1,20 @@
+# Claude가 만들어 보낸 작업 파일 — 웹사이트에 올리지 않습니다
+Claude outputs/
+_setup/
+
+# 선수 연락처가 들어 있는 내부 자료 — 절대 공개 금지
+*.xlsx
+*접수현황*
+*신청자-도표*
+*참가명단*
+BOTB-접수저장-AppsScript*
+
+# 옛 백업
+index_1.html
+*.bak
+*.bak[0-9]
+
+# 잡파일
+.DS_Store
+Thumbs.db
+desktop.ini

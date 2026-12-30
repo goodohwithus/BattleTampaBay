@@ -1,2 +1,4 @@
 User-agent: *
 Disallow: /admin.html
+Disallow: /Claude outputs/
+Disallow: /_setup/
